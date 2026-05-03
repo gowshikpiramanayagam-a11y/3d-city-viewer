@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoVista 3D — Interactive City Viewer</title>
+
+    <!-- MapLibre GL (Free, Open Source) -->
+    <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
+    <link href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" rel="stylesheet" />
+
+    <!-- Deck.gl (Free, Open Source by Uber) -->
+    <script src="https://unpkg.com/deck.gl@8.9.35/dist.min.js"></script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div id="loader" class="loader-overlay">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <h2>Loading City Data...</h2>
+            <p id="loader-status">Connecting to OpenStreetMap</p>
+            <div class="loader-progress">
+                <div id="loader-bar" class="loader-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header / Control Panel -->
+    <header class="control-panel">
+        <div class="brand">
+            <div class="logo">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                    <path d="M2 17l10 5 10-5"/>
+                    <path d="M2 12l10 5 10-5"/>
+                </svg>
+            </div>
+            <div>
+                <h1>GeoVista 3D</h1>
+                <span class="tagline">OpenStreetMap Building Extruder</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="select-wrapper">
+                <label for="city-select">🏙️ City</label>
+                <select id="city-select">
+                    <option value="nyc">New York City, USA</option>
+                    <option value="london">London, UK</option>
+                    <option value="tokyo">Tokyo, Japan</option>
+                    <option value="paris">Paris, France</option>
+                    <option value="dubai">Dubai, UAE</option>
+                    <option value="singapore">Singapore</option>
+                    <option value="chicago">Chicago, USA</option>
+                    <option value="sydney">Sydney, Australia</option>
+                </select>
+            </div>
+
+            <div class="slider-wrapper">
+                <label for="extrusion-scale">🏗️ Extrusion Scale</label>
+                <input type="range" id="extrusion-scale" min="0.5" max="3" step="0.1" value="1">
+                <span id="extrusion-value">1.0x</span>
+            </div>
+
+            <div class="toggle-wrapper">
+                <label class="toggle">
+                    <input type="checkbox" id="show-labels" checked>
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label">Labels</span>
+                </label>
+            </div>
+
+            <button id="reset-view" class="btn-secondary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                    <path d="M3 3v5h5"/>
+                </svg>
+                Reset View
+            </button>
+        </div>
+
+        <div class="stats" id="stats">
+            <div class="stat">
+                <span class="stat-value" id="building-count">—</span>
+                <span class="stat-label">Buildings</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" id="data-source">OSM</span>
+                <span class="stat-label">Data Source</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Map Container -->
+    <div id="map-container"></div>
+
+    <!-- Legend -->
+    <div class="legend">
+        <h3>Building Height</h3>
+        <div class="legend-gradient"></div>
+        <div class="legend-labels">
+            <span>Low</span>
+            <span>Mid</span>
+            <span>High</span>
+            <span>Sky</span>
+        </div>
+    </div>
+
+    <!-- Attribution -->
+    <div class="attribution">
+        <span>© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors</span>
+        <span>•</span>
+        <span>Built with <a href="https://deck.gl" target="_blank">deck.gl</a> & <a href="https://maplibre.org" target="_blank">MapLibre</a></span>
+    </div>
+
+    <!-- Tooltip -->
+    <div id="tooltip" class="tooltip"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
