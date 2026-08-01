@@ -212,8 +212,8 @@ This puts your project on the internet so anyone can see it — perfect for your
 - ✅ Zero-cost stack: deck.gl + MapLibre + OSM + GitHub Pages
 - ✅ Fully client-side — no server or API keys required
 
-**Live Demo:** `https://yourusername.github.io/3d-city-viewer/`
-**GitHub Repo:** `https://github.com/yourusername/3d-city-viewer`
+**Live Demo:** `https://gowshik-gis.github.io/3d-city-viewer/`
+**GitHub Repo:** `https://github.com/gowshik-gis/3d-city-viewer`
 
 ---
 
